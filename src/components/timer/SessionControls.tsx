@@ -1,7 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Play, Pause, RotateCcw, SkipForward } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
+import { Play, Pause, SkipForward } from 'lucide-react';
 import type { TimerStatus } from '@/types';
 
 interface SessionControlsProps {
@@ -12,27 +11,39 @@ interface SessionControlsProps {
   onSkip: () => void;
 }
 
-export function SessionControls({ status, onStart, onPause, onReset, onSkip }: SessionControlsProps) {
-  return (
-    <div className="flex items-center gap-3">
-      <Button variant="icon" size="md" onClick={onReset} className="p-2.5" title="Reset">
-        <RotateCcw size={17} />
-      </Button>
+export function SessionControls({ status, onStart, onPause, onSkip }: SessionControlsProps) {
+  const isRunning = status === 'running';
 
+  return (
+    <div className="flex items-center gap-5">
+      {/* Skip — subtle */}
       <motion.button
-        whileHover={{ scale: 1.04 }}
-        whileTap={{ scale: 0.96 }}
-        onClick={status === 'running' ? onPause : onStart}
-        className="w-16 h-16 rounded-full flex items-center justify-center text-[var(--app-accent-fg)] shadow-lg transition-all duration-200 cursor-pointer"
-        style={{ background: 'var(--app-accent)' }}
-        aria-label={status === 'running' ? 'Pause' : 'Start'}
+        whileHover={{ opacity: 1 }}
+        onClick={onSkip}
+        className="text-[var(--app-text-subtle)] hover:text-[var(--app-text-muted)] transition-colors cursor-pointer opacity-60"
+        title="Skip"
       >
-        {status === 'running' ? <Pause size={26} fill="currentColor" /> : <Play size={26} fill="currentColor" className="translate-x-0.5" />}
+        <SkipForward size={18} />
       </motion.button>
 
-      <Button variant="icon" size="md" onClick={onSkip} className="p-2.5" title="Skip">
-        <SkipForward size={17} />
-      </Button>
+      {/* Main play/pause */}
+      <motion.button
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={isRunning ? onPause : onStart}
+        className="w-14 h-14 rounded-full flex items-center justify-center text-[var(--app-accent-fg)] cursor-pointer transition-opacity hover:opacity-90"
+        style={{ background: 'var(--app-accent)' }}
+        aria-label={isRunning ? 'Pause' : 'Start'}
+      >
+        {isRunning
+          ? <Pause size={22} fill="currentColor" />
+          : <Play size={22} fill="currentColor" className="translate-x-0.5" />}
+      </motion.button>
+
+      {/* Invisible spacer to keep play button centered */}
+      <div className="w-[18px] opacity-0 pointer-events-none">
+        <SkipForward size={18} />
+      </div>
     </div>
   );
 }

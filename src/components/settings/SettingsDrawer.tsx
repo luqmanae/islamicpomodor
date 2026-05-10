@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Timer, Palette, Volume2, Bell } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useSettingsStore } from '@/store/useSettingsStore';
 import { Switch } from '@/components/ui/Switch';
 import { Slider } from '@/components/ui/Slider';

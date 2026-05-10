@@ -16,22 +16,23 @@ const tabs: { id: TimerMode; label: string }[] = [
 
 export function ModeTabs({ mode, onChange }: ModeTabsProps) {
   return (
-    <div className="flex items-center gap-1 p-1 bg-[var(--app-surface-2)] rounded-[var(--radius-lg)] border border-[var(--app-border)]">
+    <div className="flex items-center gap-1">
       {tabs.map((tab) => (
         <button
           key={tab.id}
           onClick={() => onChange(tab.id)}
           className={cn(
-            'relative px-4 py-1.5 text-sm font-medium rounded-[var(--radius-md)] transition-colors duration-150 cursor-pointer outline-none',
+            'relative px-4 py-1.5 text-xs font-medium rounded-full cursor-pointer transition-colors duration-150 outline-none',
             mode === tab.id
-              ? 'text-[var(--app-accent)]'
-              : 'text-[var(--app-text-muted)] hover:text-[var(--app-text)]'
+              ? 'text-[var(--app-text)]'
+              : 'text-[var(--app-text-subtle)] hover:text-[var(--app-text-muted)]'
           )}
         >
           {mode === tab.id && (
             <motion.span
-              layoutId="tab-bg"
-              className="absolute inset-0 rounded-[var(--radius-md)] bg-[var(--app-surface)] shadow-sm border border-[var(--app-border)]"
+              layoutId="mode-pill"
+              className="absolute inset-0 rounded-full bg-[var(--app-surface)] border border-[var(--app-border)]"
+              style={{ boxShadow: 'var(--shadow-soft)' }}
               transition={{ type: 'spring', damping: 30, stiffness: 400 }}
             />
           )}
