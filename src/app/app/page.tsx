@@ -12,6 +12,7 @@ import { ModeTabs } from '@/components/timer/ModeTabs';
 import { TaskList } from '@/components/timer/TaskList';
 import { SessionStats } from '@/components/timer/SessionStats';
 import { PrayerWidget } from '@/components/prayer/PrayerWidget';
+import { DailyNameCard } from '@/components/asma/DailyNameCard';
 import { PrayerAlert } from '@/components/prayer/PrayerAlert';
 import { BreakScreen } from '@/components/breaks/BreakScreen';
 import { SettingsDrawer } from '@/components/settings/SettingsDrawer';
@@ -116,6 +117,9 @@ export default function AppPage() {
 
           {/* Prayer widget */}
           <PrayerWidget />
+
+          {/* Daily Name of Allah */}
+          <DailyNameCard />
 
           {/* Task list */}
           <div className="surface-card p-4">
